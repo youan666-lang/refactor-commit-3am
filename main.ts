@@ -39,6 +39,8 @@ function isCommitMessage(text: string): boolean {
   if (!/do not ask/i.test(text)) return false;
   // Cheerful certainty, never alarm in the formatting itself.
   if (/!/.test(text)) return false;
+  // The scale of the change is the alarming part; it must be stated.
+  if (!/\d/.test(text)) return false;
   return true;
 }
 
